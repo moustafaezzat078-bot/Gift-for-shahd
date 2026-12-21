@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>For Shahd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&family=Cormorant+Garamond:wght@400;600&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background canvases -->
+  <canvas id="matrix"></canvas>
+  <canvas id="fx"></canvas>
+
+  <!-- Scene 2: start button -->
+  <section class="scene on" id="s-start">
+    <div id="boot" aria-hidden="true"></div>
+    <button id="go" type="button" class="pre">ARE YOU READY, SHAHD?</button>
+    <p class="hint pre">PRESS TO CONTINUE...</p>
+  </section>
+
+  <!-- Scene 2b: fake "hack" sequence -->
+  <section class="scene" id="s-hack">
+    <div id="term"></div>
+    <div id="bar"><i id="barfill"></i></div>
+    <div id="granted">ACCESS GRANTED</div>
+  </section>
+
+  <!-- Scene 3: countdown -->
+  <section class="scene" id="s-count">
+    <div class="cd" id="cd">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="ticks" cx="100" cy="100" r="96" pathLength="120"/>
+        <circle class="track" cx="100" cy="100" r="88"/>
+        <circle class="sweep" cx="100" cy="100" r="88" pathLength="100"/>
+      </svg>
+      <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br brr"></span>
+      <div id="num"></div>
+    </div>
+  </section>
+
+  <!-- Scene 4: title -->
+  <section class="scene" id="s-title">
+    <h1 class="name" id="title-name">SHAHD</h1>
+    <div class="rule"></div>
+    <p class="ar big" lang="ar" dir="rtl">شهد</p>
+  </section>
+
+  <!-- Scene 5: heart -->
+  <section class="scene" id="s-heart">
+    <canvas id="heart"></canvas>
+  </section>
+
+  <!-- Scene 6: electronic bouquet -->
+  <section class="scene" id="s-bouquet">
+    <canvas id="bq"></canvas>
+  </section>
+
+  <!-- Scene 6b: git-style timeline -->
+  <section class="scene" id="s-log">
+    <div id="logbox"></div>
+  </section>
+
+  <!-- Scene 6c: constellation -->
+  <section class="scene" id="s-stars">
+    <canvas id="st"></canvas>
+  </section>
+
+  <!-- Scene 6d: the question -->
+  <section class="scene" id="s-ask">
+    <p class="ar ask" lang="ar" dir="rtl">تقبلي هديتي؟</p>
+    <div class="btns">
+      <button id="yes" class="btn" type="button">أقبل</button>
+      <button id="no" class="btn ghost" type="button">لأ</button>
+    </div>
+  </section>
+
+  <!-- Scene 6e: the letter (edit the text freely) -->
+  <section class="scene" id="s-letter">
+    <div class="lwrap">
+      <p class="ldate">20/12/2026</p>
+      <div class="lrule"></div>
+      <div id="lbody" class="ar" lang="ar" dir="rtl">
+        <p>أنا بجد مبسوط جدا إنك دخلتي حياتي، ومش عارف أوصفلك قد إيه أنا سعيد إني عرفتك.</p>
+        <p>إنتِ من أجمل الناس اللي قابلتهم في حياتي، مش بس في شكلك وجمالك، لكن كمان في روحك وطريقتك وكلامك.</p>
+        <p>إنتِ إنسانة جميلة ومحترمة وطيبة، وليكي مكانة عندي مش شبه أي حد تاني.</p>
+        <p>بحب تفاصيلك الصغيرة قبل الكبيرة، وبحب وجودك والكلام معاكي حتى لو بنتكلم في أبسط الحاجات.</p>
+        <p>وجودك في يومي بيفرق معايا وبيخليني مبسوط من غير ما تعملي أي حاجة.</p>
+        <p>أنا ممتن جدًا إني عرفتك، ونفسي دايمًا أشوفك مبسوطة وفرحانة.</p>
+        <p>بجد إنتِ تستاهلي كل حاجة حلوة في الدنيا، ويارب أفضل دايمًا سبب في ابتسامتك زي ما إنتِ سبب في سعادتي. ❤️</p>
+      </div>
+      <button id="lnext" class="btn lnext" type="button">كمّل</button>
+    </div>
+  </section>
+
+  <!-- Scene 7: final message -->
+  <section class="scene" id="s-final">
+    <h2 class="name final-name">SHAHD</h2>
+    <div class="heartmark">&#9829;&#xFE0E;</div>
+    <p class="kh">Khatibti Inshallah</p>
+    <p class="sig">// made by Mostafa</p>
+    <p class="tap">// tap anywhere</p>
+  </section>
+
+  <div id="flash"></div>
+  <audio id="voice" src="assets/voice.mp3" preload="auto"></audio>
+  <audio id="song" src="assets/song.m4a" preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
